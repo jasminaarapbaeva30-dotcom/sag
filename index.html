@@ -1,0 +1,915 @@
+
+html_content = '''<!DOCTYPE html>
+<html lang="ky">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Менин Мекеним - Кыргызстан</title>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Montserrat:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Montserrat', sans-serif;
+            color: #333;
+            overflow-x: hidden;
+        }
+        
+        /* Navigation */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            padding: 15px 0;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+        
+        .nav-links a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: #e74c3c;
+        }
+        
+        .logo {
+            background: #e74c3c;
+            padding: 15px 30px;
+            border-radius: 0 0 10px 10px;
+            margin-top: -15px;
+        }
+        
+        .logo-text {
+            font-family: 'Pacifico', cursive;
+            color: #fff;
+            font-size: 24px;
+        }
+        
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .social-icons a {
+            color: #fff;
+            font-size: 16px;
+            transition: color 0.3s;
+        }
+        
+        .social-icons a:hover {
+            color: #e74c3c;
+        }
+        
+        .phone-btn {
+            border: 1px solid #e74c3c;
+            padding: 10px 20px;
+            border-radius: 30px;
+            color: #e74c3c;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        
+        .phone-btn:hover {
+            background: #e74c3c;
+            color: #fff;
+        }
+        
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), 
+                        url('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') center/cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: #fff;
+            position: relative;
+        }
+        
+        .hero-content h3 {
+            font-family: 'Pacifico', cursive;
+            color: #f1c40f;
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+        
+        .hero-content h1 {
+            font-size: 72px;
+            font-weight: 800;
+            text-transform: uppercase;
+            line-height: 1.1;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.5);
+        }
+        
+        .hero-content h1 span {
+            font-family: 'Pacifico', cursive;
+            color: #f1c40f;
+            font-weight: 400;
+            text-transform: none;
+        }
+        
+        .hero-arrows {
+            position: absolute;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            padding: 0 50px;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+        
+        .hero-arrows button {
+            background: rgba(255,255,255,0.2);
+            border: none;
+            color: #fff;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 20px;
+            transition: background 0.3s;
+        }
+        
+        .hero-arrows button:hover {
+            background: rgba(255,255,255,0.4);
+        }
+        
+        /* Section Titles */
+        .section-title {
+            text-align: center;
+            padding: 80px 0 40px;
+        }
+        
+        .section-title h3 {
+            font-family: 'Pacifico', cursive;
+            color: #f1c40f;
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+        
+        .section-title h2 {
+            font-size: 42px;
+            font-weight: 800;
+            text-transform: uppercase;
+        }
+        
+        /* Places Section */
+        .places {
+            background: #f9f9f9;
+            padding-bottom: 60px;
+        }
+        
+        .places-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 40px;
+            padding: 0 20px;
+        }
+        
+        .place-card {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+            background: #fff;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            transition: transform 0.3s;
+        }
+        
+        .place-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .place-img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            flex-shrink: 0;
+        }
+        
+        .place-info h3 {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+        
+        .place-info p {
+            color: #666;
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 10px;
+        }
+        
+        .place-price {
+            color: #e74c3c;
+            font-weight: 700;
+            font-size: 18px;
+        }
+        
+        .more-btn {
+            display: block;
+            max-width: 500px;
+            margin: 50px auto;
+            text-align: center;
+            padding: 18px;
+            border: 2px solid #e74c3c;
+            color: #e74c3c;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        
+        .more-btn:hover {
+            background: #e74c3c;
+            color: #fff;
+        }
+        
+        /* Featured Section */
+        .featured {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+        }
+        
+        .featured-item {
+            height: 400px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .featured-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        
+        .featured-item:hover img {
+            transform: scale(1.1);
+        }
+        
+        .featured-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 40px;
+            color: #fff;
+        }
+        
+        .featured-overlay h4 {
+            color: #e74c3c;
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+        
+        .featured-overlay h3 {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+        
+        .featured-overlay p {
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            max-width: 400px;
+        }
+        
+        .order-btn {
+            display: inline-block;
+            background: #f1c40f;
+            color: #333;
+            padding: 12px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            width: fit-content;
+        }
+        
+        .order-btn:hover {
+            background: #fff;
+        }
+        
+        /* About Section */
+        .about {
+            background: #f9f9f9;
+            padding: 80px 0;
+        }
+        
+        .about-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            padding: 0 20px;
+            align-items: center;
+        }
+        
+        .about-images {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        
+        .about-images img {
+            width: 100%;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        
+        .about-images img:first-child {
+            grid-row: span 2;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .about-content h3 {
+            font-family: 'Pacifico', cursive;
+            color: #f1c40f;
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+        
+        .about-content h2 {
+            font-size: 42px;
+            font-weight: 800;
+            text-transform: uppercase;
+            margin-bottom: 25px;
+            line-height: 1.2;
+        }
+        
+        .about-content p {
+            color: #666;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+        
+        .signature {
+            font-family: 'Pacifico', cursive;
+            font-size: 28px;
+            color: #333;
+            margin-top: 20px;
+        }
+        
+        /* Video Section */
+        .video-section {
+            height: 500px;
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)),
+                        url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') center/cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: #fff;
+            position: relative;
+        }
+        
+        .video-content h2 {
+            font-size: 48px;
+            font-weight: 800;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+        }
+        
+        .video-content p {
+            font-size: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .play-btn {
+            width: 80px;
+            height: 80px;
+            background: #e74c3c;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+        
+        .play-btn:hover {
+            transform: scale(1.1);
+        }
+        
+        .play-btn i {
+            color: #fff;
+            font-size: 28px;
+            margin-left: 5px;
+        }
+        
+        /* Testimonials */
+        .testimonials {
+            background: #fff;
+            padding: 80px 0;
+            text-align: center;
+        }
+        
+        .testimonial-content {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .testimonial-text {
+            color: #666;
+            font-size: 18px;
+            line-height: 1.8;
+            margin-bottom: 30px;
+        }
+        
+        .testimonial-author {
+            margin-top: 30px;
+        }
+        
+        .testimonial-author img {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 15px;
+        }
+        
+        .testimonial-author h4 {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+        
+        .stars {
+            color: #f1c40f;
+        }
+        
+        /* Gallery */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 0;
+        }
+        
+        .gallery-item {
+            height: 300px;
+            overflow: hidden;
+        }
+        
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+        
+        /* Footer */
+        .footer {
+            background: #f9f9f9;
+            padding: 80px 0 30px;
+        }
+        
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+            padding: 0 20px;
+        }
+        
+        .footer-col {
+            text-align: center;
+        }
+        
+        .footer-col h3 {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 25px;
+        }
+        
+        .footer-col p {
+            color: #666;
+            line-height: 1.8;
+            margin-bottom: 10px;
+        }
+        
+        .footer-col a {
+            color: #e74c3c;
+            text-decoration: none;
+        }
+        
+        .newsletter {
+            display: flex;
+            margin-top: 20px;
+            justify-content: center;
+        }
+        
+        .newsletter input {
+            padding: 12px 20px;
+            border: 1px solid #ddd;
+            border-radius: 30px 0 0 30px;
+            outline: none;
+            width: 200px;
+        }
+        
+        .newsletter button {
+            padding: 12px 25px;
+            background: #e74c3c;
+            color: #fff;
+            border: none;
+            border-radius: 0 30px 30px 0;
+            cursor: pointer;
+            font-weight: 600;
+        }
+        
+        .footer-social {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 40px;
+        }
+        
+        .footer-social a {
+            width: 45px;
+            height: 45px;
+            border: 1px solid #e74c3c;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #e74c3c;
+            transition: all 0.3s;
+        }
+        
+        .footer-social a:hover {
+            background: #e74c3c;
+            color: #fff;
+        }
+        
+        .copyright {
+            text-align: center;
+            margin-top: 50px;
+            padding-top: 30px;
+            border-top: 1px solid #ddd;
+            color: #999;
+        }
+        
+        .copyright a {
+            color: #e74c3c;
+            text-decoration: none;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-content h1 {
+                font-size: 42px;
+            }
+            
+            .places-grid,
+            .about-container,
+            .footer-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .featured {
+                grid-template-columns: 1fr;
+            }
+            
+            .gallery {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .nav-links {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <ul class="nav-links">
+                <li><a href="#home">Башкы бет</a></li>
+                <li><a href="#places">Жерлер</a></li>
+                <li><a href="#about">Биз жөнүндө</a></li>
+                <li><a href="#gallery">Галерея</a></li>
+                <li><a href="#contact">Байланыш</a></li>
+            </ul>
+            
+            <div class="logo">
+                <span class="logo-text">Кыргызстан</span>
+            </div>
+            
+            <div class="nav-right">
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                </div>
+                <a href="tel:+996312000000" class="phone-btn">+996 312 00 00 00</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h3>Кош келдиңиз!</h3>
+            <h1>МЕНИН<br>МЕКЕНИМ<br><span>Кыргызстан</span></h1>
+        </div>
+        <div class="hero-arrows">
+            <button><i class="fas fa-chevron-left"></i></button>
+            <button><i class="fas fa-chevron-right"></i></button>
+        </div>
+    </section>
+
+    <!-- Places Section -->
+    <section class="places" id="places">
+        <div class="section-title">
+            <h3>Саякаттоо</h3>
+            <h2>ЭҢ СУЙУКТҮҮ ЖЕРЛЕР!</h2>
+        </div>
+        
+        <div class="places-grid">
+            <div class="place-card">
+                <img src="https://images.unsplash.com/photo-1439066615861-d1af74d74000?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Ысык-Көл" class="place-img">
+                <div class="place-info">
+                    <h3>Ысык-Көл</h3>
+                    <p>Кыргызстандын жашыл бурчу. Таза суу, кооз тоолор жана жагымдуу климат. Дем алуу үчүн эң мыкты жер.</p>
+                    <div class="place-price">5 000 сом</div>
+                </div>
+            </div>
+            
+            <div class="place-card">
+                <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Ала-Арча" class="place-img">
+                <div class="place-info">
+                    <h3>Ала-Арча</h3>
+                    <p>Бишкектен 30 км алыстыкта жайгашкан улуу тоо паркы. Жайкы жана кышкы эс алуу үчүн популярдуу жер.</p>
+                    <div class="place-price">3 000 сом</div>
+                </div>
+            </div>
+            
+            <div class="place-card">
+                <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Тянь-Шань" class="place-img">
+                <div class="place-info">
+                    <h3>Тянь-Шань тоолору</h3>
+                    <p>Асманга жеткен тоолор, мөңгүлөр жана таза аба. Табиятты сүйүүчүлөр үчүн жай.</p>
+                    <div class="place-price">8 000 сом</div>
+                </div>
+            </div>
+            
+            <div class="place-card">
+                <img src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Сон-Көл" class="place-img">
+                <div class="place-info">
+                    <h3>Сон-Көл</h3>
+                    <p>Деңиз деңгээлинен 3016 метр бийиктикте жайгашкан тоо көлү. Жайлоо мезгилинде чабындыктардын борбору.</p>
+                    <div class="place-price">6 000 сом</div>
+                </div>
+            </div>
+            
+            <div class="place-card">
+                <img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Арсланбап" class="place-img">
+                <div class="place-info">
+                    <h3>Арсланбап</h3>
+                    <p>Дүйнөлүк мурастын тизмесине кирген жапайы жаңгак токою. Уникалдуу флора жана фауна.</p>
+                    <div class="place-price">4 000 сом</div>
+                </div>
+            </div>
+            
+            <div class="place-card">
+                <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Бурана" class="place-img">
+                <div class="place-info">
+                    <h3>Бурана мунарасы</h3>
+                    <p>11-кылымдан калган тарыхый эстелик. Улуу Жибек жолунун бойунда жайгашкан.</p>
+                    <div class="place-price">2 000 сом</div>
+                </div>
+            </div>
+        </div>
+        
+        <a href="#" class="more-btn">Көбүрөөк жерлер</a>
+    </section>
+
+    <!-- Featured Section -->
+    <section class="featured">
+        <div class="featured-item">
+            <img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Көчмөн турмуш">
+            <div class="featured-overlay">
+                <h4>20 000 сом</h4>
+                <h3>Көчмөн турмуш</h3>
+                <p>Жайлоого чыгып, уруктар менен жашап, ат минип, чындык көчмөн турмушту сезиңиз.</p>
+                <a href="#" class="order-btn">Заказ берүү</a>
+            </div>
+        </div>
+        
+        <div class="featured-item">
+            <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Тоо trekking">
+            <div class="featured-overlay">
+                <h4>15 000 сом</h4>
+                <h3>Тоо trekking</h3>
+                <p>Профессионалдык гид менен Тянь-Шань тоолорундагы эң кооз маршруттар.</p>
+                <a href="#" class="order-btn">Заказ берүү</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="about-container">
+            <div class="about-images">
+                <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Кыргызстан тоолору">
+                <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Ысык-Көл">
+                <img src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Жайлоо">
+            </div>
+            
+            <div class="about-content">
+                <h3>Биз жөнүндө</h3>
+                <h2>ЭҢ СУЙУКТҮҮ<br>МЕКЕНИҢИЗДИ<br>ТАНЫҢЫЗ</h2>
+                <p>Кыргызстан - Борбордук Азиядагы уникалдуу өлкө. Биздин максат - дүйнөгө Кыргызстандын кооздугун, маданиятын жана тарыхын тааныштыруу. Ысык-Көлдүн таза суусунан Тянь-Шань тоолорунун улуулугуна чейин - бардыгы сизди күтүп жатат.</p>
+                <p>Кыргыз элинин коноктук меймандостугу, бай маданияты жана урук салттары - бул өлкөнү өзгөчө кылат. Биз сизге унутулгус саякатты уюштурабыз.</p>
+                <div class="signature">Рыскулова Сагида</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Video Section -->
+    <section class="video-section">
+        <div class="video-content">
+            <h2>МЕНИН МЕКЕНИМ</h2>
+            <p>Кыргызстандын кооздугун көрүү</p>
+            <div class="play-btn">
+                <i class="fas fa-play"></i>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials">
+        <div class="section-title">
+            <h3>Пикирлер</h3>
+            <h2>БАЙЛАНЫШТАР</h2>
+        </div>
+        
+        <div class="testimonial-content">
+            <p class="testimonial-text">"Кыргызстан - бул унутулгус өлкө! Тоолор, көлдөр, жайлоолор - баары укмуш. Эң негизгиси - жергиликтүү элдин меймандостугу. Рыскулова Сагиданын уюштуруусу менен болгон саякатты эч качан унутпайм."</p>
+            
+            <div class="testimonial-author">
+                <div style="width: 80px; height: 80px; background: linear-gradient(135deg, #e74c3c, #f1c40f); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 15px;">
+                    <i class="fas fa-user" style="color: #fff; font-size: 32px;"></i>
+                </div>
+                <h4>Ахмед Шерматов</h4>
+                <div class="stars">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star-half-alt"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery -->
+    <section class="gallery" id="gallery">
+        <div class="gallery-item">
+            <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Галерея 1">
+        </div>
+        <div class="gallery-item">
+            <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Галерея 2">
+        </div>
+        <div class="gallery-item">
+            <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Галерея 3">
+        </div>
+        <div class="gallery-item">
+            <img src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Галерея 4">
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer" id="contact">
+        <div class="footer-container">
+            <div class="footer-col">
+                <h3>Бишкек</h3>
+                <p>5th Flora, 700/D Kings Road,</p>
+                <p>Green Lane, Bishkek-720001</p>
+                <p><a href="mailto:info@kyrgyzstan.kg">info@kyrgyzstan.kg</a></p>
+                <p><a href="tel:+996312000000">+996 312 00 00 00</a></p>
+            </div>
+            
+            <div class="footer-col">
+                <h3>Ош</h3>
+                <p>5th Flora, 700/D Kings Road,</p>
+                <p>Green Lane, Osh-714000</p>
+                <p><a href="mailto:info@kyrgyzstan.kg">info@kyrgyzstan.kg</a></p>
+                <p><a href="tel:+996322000000">+996 322 00 00 00</a></p>
+            </div>
+            
+            <div class="footer-col">
+                <h3>Байланышта болуңуз</h3>
+                <p>Жаңылыктарды алуу үчүн катталыңыз</p>
+                <div class="newsletter">
+                    <input type="email" placeholder="Email дарегиңиз">
+                    <button>Катталуу</button>
+                </div>
+                <p style="margin-top: 15px; font-size: 14px;">Биз менен байланышта болуңуз, эксклюзивдүү сунуштарды алыңыз!</p>
+            </div>
+        </div>
+        
+        <div class="footer-social">
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-google-plus-g"></i></a>
+        </div>
+        
+        <div class="copyright">
+            <p>Автордук укуктар © 2026 Бардык укуктар корголгон | Бул сайтты түзгөн: <a href="#">Рыскулова Сагида</a></p>
+        </div>
+    </footer>
+
+    <script>
+        // Navbar scroll effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.style.background = 'rgba(0, 0, 0, 0.95)';
+            } else {
+                navbar.style.background = 'rgba(0, 0, 0, 0.9)';
+            }
+        });
+        
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>'''
+
+# Save the file
+with open('/mnt/agents/output/menen_mekenim_kyrgyzstan.html', 'w', encoding='utf-8') as f:
+    f.write(html_content)
+
+print("Файл ийгиликтүү жаңыртылды!")
+print("Жолу: /mnt/agents/output/menen_mekenim_kyrgyzstan.html")
